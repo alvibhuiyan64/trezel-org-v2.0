@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trezel</title>
+
+    <!-- Site styles (?v= is a cache-buster so browsers pick up updates) -->
+    <link rel="stylesheet" href="style.css?v=14" />
+
+    <!-- Site script: loaded in the head so the saved day/night mode is
+         applied before the page is drawn (no flash of the wrong theme). -->
+    <script src="app.js?v=14"></script>
+  </head>
+
+  <body id="top">
+    <!-- ============================================================
+         Header
+         ============================================================ -->
+    <header>
+      <!-- Main navigation bar -->
+      <nav class="navbar" aria-label="Primary">
+        <!-- Logo -->
+        <a class="nav-logo hover-outline" href="#" aria-label="Trezel home">
+          <span class="logo"></span>
+        </a>
+
+        <!-- Delivery location -->
+        <div class="nav-address hover-outline">
+          <svg
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            fill="currentColor"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"
+            />
+          </svg>
+          <div class="address-text">
+            <p class="address-label">Deliver to</p>
+            <p class="address-country">BD</p>
+          </div>
+        </div>
+
+        <!-- Search bar: filters the category cards below (wired up in app.js) -->
+        <div class="nav-search" id="search-bar" role="search">
+          <select
+            class="search-select"
+            id="search-category"
+            name="category"
+            aria-label="Search category"
+          >
+            <option>All</option>
+            <option>Women's Fashion</option>
+            <option>Girls' Fashion</option>
+            <option>Boys' Fashion</option>
+            <option>Men's Fashion</option>
+            <option>Arts &amp; Crafts</option>
+            <option>Automotive</option>
+            <option>Baby</option>
+            <option>Beauty &amp; Personal Care</option>
+            <option>Books</option>
+            <option>Computers</option>
+            <option>Deals</option>
+            <option>Digital Music</option>
+            <option>Electronics</option>
+            <option>Health &amp; Household</option>
+            <option>Home &amp; Kitchen</option>
+            <option>Industrial &amp; Scientific</option>
+            <option>Kindle Store</option>
+            <option>Luggage</option>
+            <option>Movies &amp; TV</option>
+            <option>Music, CDs &amp; Vinyl</option>
+            <option>Pet Supplies</option>
+            <option>Tools &amp; Home Improvement</option>
+            <option>Toys &amp; Games</option>
+          </select>
+
+          <input
+            type="text"
+            class="search-input"
+            id="search-input"
+            name="q"
+            placeholder="Search Trezel"
+            aria-label="Search Trezel"
+            autocomplete="off"
+            enterkeyhint="search"
+          />
+
+          <button
+            type="button"
+            class="search-button"
+            id="search-button"
+            aria-label="Search"
+          >
+            <!-- Inline icon so the magnifier shows even if the icon font
+                 cannot load -->
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Account -->
+        <div class="nav-account hover-outline">
+          <p class="nav-small">Hello, sign in</p>
+          <p class="nav-bold">Account &amp; Lists</p>
+        </div>
+
+        <!-- Orders -->
+        <div class="nav-orders hover-outline">
+          <p class="nav-small">Returns</p>
+          <p class="nav-bold">&amp; Orders</p>
+        </div>
+
+        <!-- Day / night mode toggle (wired up in app.js) -->
+        <button
+          type="button"
+          class="theme-toggle hover-outline"
+          id="theme-toggle"
+          aria-label="Switch to night mode"
+          aria-pressed="false"
+          title="Switch to night mode"
+        >
+          <svg
+            class="icon-moon"
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="currentColor"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <svg
+            class="icon-sun"
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" />
+            <path
+              d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+            />
+          </svg>
+        </button>
+
+        <!-- Cart -->
+        <div class="nav-cart hover-outline" aria-label="Cart">
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="9" cy="20" r="1.4" fill="currentColor" stroke="none" />
+            <circle cx="18" cy="20" r="1.4" fill="currentColor" stroke="none" />
+            <path
+              d="M2.5 3.5h2.6l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2l1.7-7.3H6.1"
+            />
+          </svg>
+          <p class="nav-bold">Cart</p>
+        </div>
+      </nav>
+
+      <!-- Secondary category panel -->
+      <nav class="panel" aria-label="Categories">
+        <div class="panel-all hover-outline">
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          All
+        </div>
+
+        <div class="panel-links">
+          <p class="panel-link hover-outline">Today's Deals</p>
+          <p class="panel-link hover-outline">Customer Service</p>
+          <p class="panel-link hover-outline">Registry</p>
+          <p class="panel-link hover-outline">Gift Cards</p>
+          <p class="panel-link hover-outline">Sell</p>
+        </div>
+
+        <div class="panel-deal">
+          <p class="panel-deal-link hover-outline">Shop Deals in Electronics</p>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============================================================
+           Hero slideshow
+           ============================================================ -->
+      <section class="hero" aria-label="Featured promotions">
+        <img src="img/hero_image.jpg" alt="Image 1" />
+        <img src="img/hero2.jpg" alt="Image 2" />
+        <img src="img/hero3.jpg" alt="Image 3" />
+        <img src="img/hero4.jpg" alt="Image 4" />
+      </section>
+
+      <!-- Announcement bar -->
+      <div class="hero-message">
+        <p>
+          You are on trezel.com. You can also on Trezel International for millions
+          of products with fast local delivery.
+          <a href="#" class="hero-message-link">
+            Click here to go to trezel.org
+          </a>
+        </p>
+      </div>
+
+      <!-- Search summary: shown by app.js while a search or category
+           filter is active -->
+      <div
+        class="search-results"
+        id="search-results"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        <p class="search-results-text" id="search-results-text"></p>
+        <button type="button" class="search-clear" id="search-clear">
+          Clear search
+        </button>
+      </div>
+
+      <!-- ============================================================
+           Shop by category
+           ============================================================ -->
+      <section class="boxes" aria-label="Shop by category">
+        <!-- Category cards -->
+        <article
+          class="box"
+          data-category="Women's Fashion|Girls' Fashion|Boys' Fashion|Men's Fashion"
+          data-keywords="clothing clothes apparel fashion shirt t-shirt jeans dress jacket"
+        >
+          <h2 class="box-title">Clothing</h2>
+          <div class="box-img">
+            <img src="img/box1_image.jpg" alt="Clothing" loading="lazy" />
+          </div>
+          <p class="see-more">See more</p>
+        </article>
+
+        <article
+          class="box"
+          data-category="Women's Fashion|Girls' Fashion"
+          data-keywords="women ladies fashion dress shoes handbag accessories"
+        >
+          <h2 class="box-title">Women's Fashion</h2>
+          <div class="box-img">
+            <img src="img/box2_image.jpg" alt="Women's Fashion" loading="lazy" />
+          </div>
+          <p class="see-more">See more</p>
+        </article>
+
+        <article
+          class="box"
+          data-category="Home &amp; Kitchen"
+          data-keywords="furniture sofa chair table desk bed home decor"
+        >
+          <h2 class="box-title">Furniture</h2>
+          <div class="box-img">
+            <img src="img/box3_image.jpg" alt="Furniture" loading="lazy" />
+          </div>
+          <p class="see-more">See more</p>
+        </article>
+
+        <article
+          class="box"
+          data-category="Electronics|Computers"
+          data-keywords="phone smartphone mobile cellphone android ios gadget"
+        >
+          <h2 class="box-title">Smart Phone</h2>
+          <div class="box-img">
+            <img src="img/box4_image.jpg" alt="Smart Phone" loading="lazy" />
+          </div>
+          <p class="see-more">See more</p>
+        </article>
+
+        <article
+          class="box"
+          data-category="Beauty &amp; Personal Care"
+          data-keywords="beauty makeup skincare cosmetics personal care grooming"
+        >
+          <h2 class="box-title">Beauty &amp; Personal Care</h2>
+          <div class="box-img">
+            <img
+              src="img/box5_image.jpg"
+              alt="Beauty & Personal Care"
+              loading="lazy"
+            />
+          </div>
+          <p class="see-more">See more</p>
+        </article>
+
+        <article
+          class="box"
+          data-category="Pet Supplies"
+          data-keywords="pet pets dog cat food toys supplies"
+        >
+          <h2 class="box-title">Pet Supplies</h2>
+          <div class="box-img">
+            <img src="img/box6_image.jpg" alt="Pet Supplies" loading="lazy" />
+          </div>
+          <p class="see-more">See more</p>
+        </article>
+
+        <article
+          class="box"
+          data-category="Toys &amp; Games"
+          data-keywords="toys games kids children puzzles board games"
+        >
+          <h2 class="box-title">Toys &amp; Games</h2>
+          <div class="box-img">
+            <img src="img/box7_image.jpg" alt="Toys & Games" loading="lazy" />
+          </div>
+          <p class="see-more">See more</p>
+        </article>
+
+        <article
+          class="box"
+          data-category="Health &amp; Household"
+          data-keywords="health household wellness cleaning hygiene"
+        >
+          <h2 class="box-title">Health &amp; Household</h2>
+          <div class="box-img">
+            <img
+              src="img/box8_image.jpg"
+              alt="Health & Household"
+              loading="lazy"
+            />
+          </div>
+          <p class="see-more">See more</p>
+        </article>
+
+        <article
+          class="box"
+          data-category="Tools &amp; Home Improvement|Industrial &amp; Scientific"
+          data-keywords="hardware tools diy drill repair home improvement"
+        >
+          <h2 class="box-title">Hardware</h2>
+          <div class="box-img">
+            <img src="img/box9_image.png" alt="Hardware" loading="lazy" />
+          </div>
+          <p class="see-more">See more</p>
+        </article>
+
+        <article
+          class="box"
+          data-category="Home &amp; Kitchen"
+          data-keywords="home kitchen cookware appliances furniture"
+        >
+          <h2 class="box-title">Home &amp; Kitchen</h2>
+          <div class="box-img">
+            <img src="img/box10_image.jpg" alt="Home & Kitchen" loading="lazy" />
+          </div>
+          <p class="see-more">See more</p>
+        </article>
+
+        <!-- Best-seller banners -->
+        <article
+          class="best-sellers"
+          data-keywords="best sellers sports outdoors fitness camping cycling"
+        >
+          <h2 class="box-title">Best Sellers in Sports &amp; Outdoors</h2>
+          <div class="best-seller-img">
+            <img
+              src="img/best_sellers.png"
+              alt="Best sellers in sports and outdoors"
+              loading="lazy"
+            />
+          </div>
+          <p class="see-more">See more</p>
+        </article>
+
+        <article
+          class="best-sellers"
+          data-category="Computers|Electronics"
+          data-keywords="best sellers computers accessories laptop keyboard mouse monitor"
+        >
+          <h2 class="box-title">Best Sellers in Computers Accessories</h2>
+          <div class="best-seller-img">
+            <img
+              src="img/best_sellers_computer.png"
+              alt="Best sellers in computer accessories"
+              loading="lazy"
+            />
+          </div>
+          <p class="see-more">See more</p>
+        </article>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         Footer
+         ============================================================ -->
+    <footer class="site-footer">
+      <div class="footer-shell">
+        <!-- Newsletter call-to-action -->
+        <section class="footer-cta" aria-labelledby="footer-cta-title">
+          <div class="footer-cta-text">
+            <h2 class="footer-cta-title" id="footer-cta-title">
+              Stay in the loop
+            </h2>
+            <p class="footer-cta-subtitle">
+              Get exclusive deals, new arrivals and members-only offers in
+              your inbox.
+            </p>
+          </div>
+
+          <!-- Newsletter sign-up (handled in app.js; nothing leaves the page) -->
+          <div class="footer-newsletter">
+            <div class="footer-newsletter-row">
+              <label class="footer-sr-only" for="newsletter-email">
+                Email address
+              </label>
+              <input
+                type="email"
+                class="footer-newsletter-input"
+                id="newsletter-email"
+                placeholder="Enter your email"
+                autocomplete="email"
+              />
+              <button
+                type="button"
+                class="footer-newsletter-button"
+                id="newsletter-button"
+              >
+                Subscribe
+              </button>
+            </div>
+            <p
+              class="footer-newsletter-note"
+              id="newsletter-message"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </div>
+        </section>
+
+        <!-- Brand + link directory -->
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a class="footer-brand-link" href="#top" aria-label="Trezel home">
+              <span class="footer-logo"></span>
+            </a>
+
+            <p class="footer-tagline">
+              Everything you love, delivered fast &mdash; from everyday
+              essentials to the latest tech, all in one place.
+            </p>
+
+            <ul class="footer-socials" aria-label="Follow Trezel">
+              <li>
+                <a
+                  class="footer-social-link"
+                  href="#"
+                  aria-label="Trezel on Facebook"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path
+                      fill="currentColor"
+                      d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="footer-social-link"
+                  href="#"
+                  aria-label="Trezel on Instagram"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <rect
+                      x="3"
+                      y="3"
+                      width="18"
+                      height="18"
+                      rx="5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                    />
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="4.2"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                    />
+                    <circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="footer-social-link"
+                  href="#"
+                  aria-label="Trezel on X"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path
+                      fill="currentColor"
+                      d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="footer-social-link"
+                  href="#"
+                  aria-label="Trezel on YouTube"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path
+                      fill="currentColor"
+                      d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26.1 26.1 0 0 0 2 12a26.1 26.1 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26.1 26.1 0 0 0 22 12a26.1 26.1 0 0 0-.4-4.8zM10 15.2V8.8l5.2 3.2-5.2 3.2z"
+                    />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <nav class="footer-links" aria-label="Footer">
+            <div class="footer-column">
+              <h3 class="footer-heading">Company</h3>
+              <ul class="footer-list">
+                <li><a class="footer-link" href="#">About Trezel</a></li>
+                <li><a class="footer-link" href="#">Careers</a></li>
+                <li><a class="footer-link" href="#">Newsroom</a></li>
+                <li><a class="footer-link" href="#">Sustainability</a></li>
+                <li><a class="footer-link" href="#">Investor Relations</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-column">
+              <h3 class="footer-heading">Partner With Us</h3>
+              <ul class="footer-list">
+                <li><a class="footer-link" href="#">Start Selling</a></li>
+                <li><a class="footer-link" href="#">Seller Center</a></li>
+                <li><a class="footer-link" href="#">Brand Partnerships</a></li>
+                <li><a class="footer-link" href="#">Advertise With Us</a></li>
+                <li><a class="footer-link" href="#">Affiliate Program</a></li>
+                <li><a class="footer-link" href="#">Trezel Logistics</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-column">
+              <h3 class="footer-heading">Payments &amp; Rewards</h3>
+              <ul class="footer-list">
+                <li><a class="footer-link" href="#">Trezel Pay</a></li>
+                <li><a class="footer-link" href="#">Trezel Rewards</a></li>
+                <li><a class="footer-link" href="#">Gift Cards</a></li>
+                <li><a class="footer-link" href="#">Pay in Installments</a></li>
+                <li><a class="footer-link" href="#">Currency Converter</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-column">
+              <h3 class="footer-heading">Help &amp; Support</h3>
+              <ul class="footer-list">
+                <li><a class="footer-link" href="#">Help Center</a></li>
+                <li><a class="footer-link" href="#">Track Your Order</a></li>
+                <li><a class="footer-link" href="#">Shipping &amp; Delivery</a></li>
+                <li><a class="footer-link" href="#">Returns &amp; Refunds</a></li>
+                <li><a class="footer-link" href="#">Contact Us</a></li>
+                <li><a class="footer-link" href="#">FAQs</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="footer-bottom">
+          <p class="footer-copy">
+            &copy; 2026 Trezel. All rights reserved.
+          </p>
+
+          <ul class="footer-legal">
+            <li><a class="footer-legal-link" href="#">Privacy Notice</a></li>
+            <li><a class="footer-legal-link" href="#">Terms of Use</a></li>
+            <li><a class="footer-legal-link" href="#">Cookie Preferences</a></li>
+          </ul>
+
+          <a class="footer-back-to-top" href="#top">
+            Back to top
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M12 19V5" />
+              <path d="M5.5 11.5 12 5l6.5 6.5" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
